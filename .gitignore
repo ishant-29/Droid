@@ -46,3 +46,4 @@ app.*.map.json
 
 # Local release artifacts (built via 'flutter build', collected by hand or CI)
 out/
+/android/build/
