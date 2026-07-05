@@ -586,17 +586,22 @@ class _TransferScreenState extends ConsumerState<TransferScreen> {
                       label: Text(isPaused ? 'Resume' : 'Retry'),
                     ),
                   ] else if (isAlive) ...[
-                    OutlinedButton.icon(
-                      onPressed: () => ref
-                          .read(transferProvider.notifier)
-                          .closeConnection(session.id),
-                      icon: Icon(Icons.link_off, size: 16, color: p.error),
-                      label: Text(
-                        'Disconnect',
-                        style: TextStyle(color: p.error),
-                      ),
-                      style: OutlinedButton.styleFrom(
-                        side: BorderSide(color: p.error.withValues(alpha: 0.3)),
+                    Flexible(
+                      child: OutlinedButton.icon(
+                        onPressed: () => ref
+                            .read(transferProvider.notifier)
+                            .closeConnection(session.id),
+                        icon: Icon(Icons.link_off, size: 16, color: p.error),
+                        label: Text(
+                          'Disconnect',
+                          style: TextStyle(color: p.error),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          side: BorderSide(
+                            color: p.error.withValues(alpha: 0.3),
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -608,10 +613,15 @@ class _TransferScreenState extends ConsumerState<TransferScreen> {
                       child: const Icon(Icons.drive_folder_upload, size: 18),
                     ),
                     const SizedBox(width: 8),
-                    ElevatedButton.icon(
-                      onPressed: () => _pickAndSend(session.id),
-                      icon: const Icon(Icons.upload, size: 16),
-                      label: Text(isCompleted ? 'Send Another' : 'Send File'),
+                    Flexible(
+                      child: ElevatedButton.icon(
+                        onPressed: () => _pickAndSend(session.id),
+                        icon: const Icon(Icons.upload, size: 16),
+                        label: Text(
+                          isCompleted ? 'Send Another' : 'Send File',
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ),
                   ] else if (isRejected)
                     Expanded(
