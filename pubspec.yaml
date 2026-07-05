@@ -1,0 +1,54 @@
+name: droid
+description: "Droid — peer-to-peer LAN file sharing (mDNS discovery + TCP/TLS transfer) for Android, Windows, macOS, Linux and iOS."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  crypto: ^3.0.3
+  flutter_riverpod: ^2.5.1
+  go_router: ^13.2.0
+  multicast_dns: ^0.3.2
+  file_picker: ^8.0.0
+  path_provider: ^2.1.0
+  clock: any
+  desktop_drop: ^0.7.1
+  open_filex: ^4.7.0
+  receive_sharing_intent: ^1.8.1
+  flutter_local_notifications: ^22.0.1
+  basic_utils: ^5.8.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  fake_async: any
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.14.1
+
+# App icon pipeline: `dart run flutter_launcher_icons`
+flutter_launcher_icons:
+  image_path: "assets/icon/icon.png"
+  android: true
+  adaptive_icon_background: "#0B1020"
+  adaptive_icon_foreground: "assets/icon/icon_fg.png"
+  ios: true
+  remove_alpha_ios: true
+  windows:
+    generate: true
+    image_path: "assets/icon/icon.png"
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: "assets/icon/icon.png"
+
+dependency_overrides:
+  flutter_local_notifications_windows:
+    path: ./packages/flutter_local_notifications_windows
+
+flutter:
+  uses-material-design: true
